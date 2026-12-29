@@ -1,9 +1,10 @@
 // Silero scores speech recorded far below normal level as silence; full-scale peaks near this are what it expects.
 const TARGET_PEAK = 0.3
-// Bounds how far room tone is raised while nobody speaks.
-const MAX_GAIN = 100
+// Bounds how far room tone and distant voices are raised before anyone speaks.
+const MAX_GAIN = 10
 const BLOCK_SECONDS = 0.02
-const PEAK_HALF_LIFE_SECONDS = 3
+// Slow, so a pause after normal speech doesn't raise the voices behind it.
+const PEAK_HALF_LIFE_SECONDS = 30
 
 /** Raises quiet audio for the detector alone; the recognizer still gets the samples as recorded. */
 export class VadLevel {
