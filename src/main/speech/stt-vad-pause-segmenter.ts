@@ -1,5 +1,6 @@
 import type * as TranscribeCpp from 'transcribe-cpp'
 import { OfflineAudioChunker } from './stt-offline-audio-chunker'
+import { VadLevel } from './stt-vad-level'
 
 // Silero's own defaults: a frame at or above this is speech; inside speech, one below the second is silence.
 const SPEECH_PROBABILITY = 0.5
@@ -19,6 +20,7 @@ export type VadStream = Pick<TranscribeCpp.VadSession, 'streamFeed' | 'streamFlu
  */
 export class VadPauseSegmenter {
   private readonly phrase: OfflineAudioChunker
+  private readonly level: VadLevel
   private readonly pauseFrames: number
   private readonly minSpeechFrames: number
   private readonly prerollSamples: number
@@ -38,6 +40,7 @@ export class VadPauseSegmenter {
     private readonly cutsAtPauses: () => boolean = () => true
   ) {
     this.phrase = new OfflineAudioChunker(sampleRate)
+    this.level = new VadLevel(sampleRate)
     this.pauseFrames = Math.ceil((VAD_PAUSE_SECONDS * sampleRate) / frameSamples)
     this.minSpeechFrames = Math.ceil((MIN_PHRASE_SPEECH_SECONDS * sampleRate) / frameSamples)
     this.prerollSamples = Math.round(SPEECH_PREROLL_SECONDS * sampleRate)
@@ -60,7 +63,10 @@ export class VadPauseSegmenter {
     }
     this.unscored = concat(this.unscored, samples)
     try {
-      return this.route((await this.vad.streamFeed(samples, signal ? { signal } : undefined)).probs)
+      return this.route(
+        (await this.vad.streamFeed(this.level.raise(samples), signal ? { signal } : undefined))
+          .probs
+      )
     } catch (error) {
       if (signal?.aborted) {
         return []
