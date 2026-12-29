@@ -25192,7 +25192,9 @@
             "whisperTiny": "下载最小，适合试用听写",
             "whisperTurbo": "语言最多（约 100 种），没有 GPU 时较慢",
             "senseVoice": "速度快，适用于中文、日语和韩语",
-            "nemotron": "{{languages}} 种语言，包括阿拉伯语、印地语和日语"
+            "nemotron": "{{languages}} 种语言，包括阿拉伯语、印地语和日语",
+            "cohereNano": "速度快，支持 {{languages}} 种语言，包括韩语、日语和阿拉伯语",
+            "cohere": "支持与 Nano 相同的 {{languages}} 种语言，识别更准确；体积较大，建议使用 GPU"
           }
         },
         "vocabulary": {

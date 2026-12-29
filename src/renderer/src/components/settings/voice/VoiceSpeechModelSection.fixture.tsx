@@ -1,6 +1,7 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { getDefaultVoiceSettings } from '../../../../../shared/orca-profiles/constants'
 import {
+  COHERE_DICTATION_LANGUAGES,
   NEMOTRON_DICTATION_LANGUAGES,
   PARAKEET_V3_LANGUAGES
 } from '../../../../../shared/speech/models/dictation-language'
@@ -74,6 +75,20 @@ const catalog: SpeechModelManifest[] = [
     751_094_240,
     [...NEMOTRON_DICTATION_LANGUAGES],
     rates({ en: 5.3, ko: 11.8 })
+  ),
+  local(
+    'cohere-transcribe-2.0-nano',
+    'Cohere Transcribe 2 Nano',
+    527_797_280,
+    [...COHERE_DICTATION_LANGUAGES],
+    []
+  ),
+  local(
+    'cohere-transcribe-2.0',
+    'Cohere Transcribe 2',
+    2_352_361_856,
+    [...COHERE_DICTATION_LANGUAGES],
+    []
   ),
   local('whisper-tiny', 'Whisper Tiny', 45_981_088, ['en', 'ko'], rates({ en: 13, ko: 24.9 })),
   {

@@ -60,6 +60,18 @@ export function speechModelDescription(
         '{{languages}} languages, including Arabic, Hindi and Japanese.',
         { languages }
       )
+    case 'cohere-transcribe-2.0-nano':
+      return t(
+        'components.settings.voice.models.about.cohereNano',
+        'Fast. {{languages}} languages, including Korean, Japanese and Arabic.',
+        { languages }
+      )
+    case 'cohere-transcribe-2.0':
+      return t(
+        'components.settings.voice.models.about.cohere',
+        'More accurate than Nano in the same {{languages}} languages. Large; best with a GPU.',
+        { languages }
+      )
     default:
       return undefined
   }

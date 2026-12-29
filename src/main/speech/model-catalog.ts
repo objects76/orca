@@ -2,6 +2,7 @@ import { getAppEnvironment, hasAppEnvironment } from '#shared/app-lifecycle/app-
 import { suggestSpeechModel } from '#shared/speech/models/speech-model-suggestion'
 import type { SpeechModelManifest, VoiceSettings } from '../../shared/speech/speech-types'
 import {
+  COHERE_DICTATION_LANGUAGES,
   DICTATION_LANGUAGES,
   NEMOTRON_DICTATION_LANGUAGES,
   PARAKEET_V3_LANGUAGES,
@@ -213,6 +214,32 @@ export const SPEECH_MODEL_CATALOG: SpeechModelManifest[] = [
     licence: 'OpenMDW-1.1',
     sampleRate: 16000,
     streaming: true
+  },
+  {
+    id: 'cohere-transcribe-2.0-nano',
+    label: 'Cohere Transcribe 2 Nano',
+    type: 'cohere-asr',
+    provider: 'local',
+    language: 'multilingual',
+    ...getGgufSpeechModelDownload('cohere-transcribe-2.0-nano'),
+    languages: COHERE_DICTATION_LANGUAGES,
+    dictationLanguages: COHERE_DICTATION_LANGUAGES,
+    licence: 'Apache-2.0',
+    sampleRate: 16000,
+    streaming: false
+  },
+  {
+    id: 'cohere-transcribe-2.0',
+    label: 'Cohere Transcribe 2',
+    type: 'cohere-asr',
+    provider: 'local',
+    language: 'multilingual',
+    ...getGgufSpeechModelDownload('cohere-transcribe-2.0'),
+    languages: COHERE_DICTATION_LANGUAGES,
+    dictationLanguages: COHERE_DICTATION_LANGUAGES,
+    licence: 'Apache-2.0',
+    sampleRate: 16000,
+    streaming: false
   },
   {
     id: 'openai-gpt-transcribe',

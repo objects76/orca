@@ -26355,7 +26355,9 @@
             "whisperTiny": "Kleinster Download. Gut zum Ausprobieren.",
             "whisperTurbo": "Die meisten Sprachen, rund 100. Langsam ohne GPU.",
             "senseVoice": "Schnell. Für Chinesisch, Japanisch und Koreanisch.",
-            "nemotron": "{{languages}} Sprachen, darunter Arabisch, Hindi und Japanisch."
+            "nemotron": "{{languages}} Sprachen, darunter Arabisch, Hindi und Japanisch.",
+            "cohereNano": "Schnell. {{languages}} Sprachen, darunter Koreanisch, Japanisch und Arabisch.",
+            "cohere": "Genauer als Nano in denselben {{languages}} Sprachen. Groß; am besten mit GPU."
           }
         },
         "vocabulary": {
