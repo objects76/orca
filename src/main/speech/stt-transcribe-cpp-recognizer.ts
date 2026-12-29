@@ -4,6 +4,7 @@ import type * as TranscribeCpp from 'transcribe-cpp'
 import { appendDictationText } from '../../shared/speech/dictation/dictation-transcript-spacing'
 import { resampleToRate } from './stt-audio-resample'
 import { joinAudio, OFFLINE_DECODE_CHUNK_SECONDS } from './stt-offline-audio-chunker'
+import { decodePhraseRuns } from './stt-phrase-language-runs'
 import { type LiveDecode, warmUpLiveDecode } from './stt-live-decode'
 import { loadSileroVad } from './stt-vad-pause-segmenter'
 import type { SttRecognizer, SttRecognizerInit, SttRecognizerPost } from './stt-recognizer'
@@ -126,7 +127,8 @@ export async function createTranscribeCppRecognizer(
   const canceled = new Set<string>()
   const spanLimit = OFFLINE_DECODE_CHUNK_SECONDS * modelRate
 
-  // The span's phrases decode again together, so a pause mid-sentence doesn't capitalize the words after it.
+  // The span's phrases decode again together, so a pause mid-sentence doesn't capitalize the words after it;
+  // a change of language still splits them.
   const commit = async (streamId: string, stream: StreamCoverage, undecoded: number) => {
     const { audio, texts } = stream.span
     if (audio.length === 0 || canceled.has(streamId)) {
@@ -134,10 +136,9 @@ export async function createTranscribeCppRecognizer(
     }
     stream.span = { audio: [], samples: 0, texts: [] }
     const signal = controllers.get(streamId)?.signal
-    const text =
-      audio.length === 1 && texts.length === 1
-        ? texts[0]
-        : (await transcribeChunk(joinAudio(audio), stream.options, signal)).trim()
+    const text = await decodePhraseRuns({ audio, texts }, (run) =>
+      transcribeChunk(joinAudio(run), stream.options, signal)
+    )
     if (!canceled.has(streamId)) {
       report(streamId, stream, text, position(stream, undecoded))
     }
@@ -300,7 +301,14 @@ export async function createTranscribeCppRecognizer(
         if (canceled.has(streamId)) {
           return
         }
-        await decode(streamId, stream, flushed, false)
+        // The last phrase needs its own text to tell whether the language changed; skipped where decoding is slow.
+        const { audio, texts } = stream.span
+        const phraseText =
+          languages.length > 1 &&
+          audio.length > 0 &&
+          texts.length === audio.length &&
+          stream.slowPhraseDecodes === 0
+        await decode(streamId, stream, flushed, phraseText)
         await commit(streamId, stream, 0)
         if (!canceled.has(streamId)) {
           notePendingSpeech(streamId, stream, false)

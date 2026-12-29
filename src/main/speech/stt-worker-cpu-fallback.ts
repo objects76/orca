@@ -163,6 +163,9 @@ class SttCpuFallbackWorker extends EventEmitter implements SttWorkerProcess {
       this.streams.delete(message.streamId)
       this.watchForStall(true)
     }
+    if (message.type === 'partial') {
+      this.watchForStall(true)
+    }
     this.emit('message', message)
   }
 
