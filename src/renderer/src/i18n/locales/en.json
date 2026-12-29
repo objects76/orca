@@ -26395,7 +26395,9 @@
             "whisperTiny": "Smallest download. Good for trying dictation out.",
             "whisperTurbo": "Most languages, about 100. Slow without a GPU.",
             "senseVoice": "Fast. For Chinese, Japanese and Korean.",
-            "nemotron": "{{languages}} languages, including Arabic, Hindi and Japanese."
+            "nemotron": "{{languages}} languages, including Arabic, Hindi and Japanese.",
+            "cohereNano": "Fast. {{languages}} languages, including Korean, Japanese and Arabic.",
+            "cohere": "More accurate than Nano in the same {{languages}} languages. Large; best with a GPU."
           },
           "teamLocalOnly": "Cloud speech models and AI cleanup are turned off by your team."
         },

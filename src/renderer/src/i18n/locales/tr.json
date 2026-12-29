@@ -26355,7 +26355,9 @@
             "whisperTiny": "En küçük indirme. Dikteyi denemek için iyi.",
             "whisperTurbo": "En çok dil, yaklaşık 100. GPU olmadan yavaş.",
             "senseVoice": "Hızlı. Çince, Japonca ve Korece için.",
-            "nemotron": "Arapça, Hintçe ve Japonca dahil {{languages}} dil."
+            "nemotron": "Arapça, Hintçe ve Japonca dahil {{languages}} dil.",
+            "cohereNano": "Hızlı. Korece, Japonca ve Arapça dahil {{languages}} dil.",
+            "cohere": "Aynı {{languages}} dilde Nano’dan daha doğru. Büyük boyutlu; GPU ile kullanılması önerilir."
           }
         },
         "vocabulary": {

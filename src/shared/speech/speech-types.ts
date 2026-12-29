@@ -4,6 +4,7 @@ export type SpeechModelType =
   | 'paraformer'
   | 'whisper'
   | 'qwen3-asr'
+  | 'cohere-asr'
   | 'senseVoice'
   | 'nemo-ctc'
   | 'openai'

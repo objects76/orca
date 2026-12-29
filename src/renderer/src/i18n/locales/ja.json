@@ -25203,7 +25203,9 @@
             "whisperTiny": "最小のダウンロード。音声入力のお試しに。",
             "whisperTurbo": "最多の約 100 言語。GPU がないと低速です。",
             "senseVoice": "高速。中国語、日本語、韓国語向け。",
-            "nemotron": "アラビア語、ヒンディー語、日本語を含む {{languages}} 言語。"
+            "nemotron": "アラビア語、ヒンディー語、日本語を含む {{languages}} 言語。",
+            "cohereNano": "高速。韓国語、日本語、アラビア語を含む {{languages}} 言語。",
+            "cohere": "Nano と同じ {{languages}} 言語をより正確に認識します。サイズが大きく、GPU の使用をおすすめします。"
           }
         },
         "vocabulary": {
